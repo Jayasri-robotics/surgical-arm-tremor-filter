@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<robot name="surgical_arm">
+  <material name="alu"><color rgba="0.6 0.65 0.72 1"/></material>
+  <material name="steel"><color rgba="0.35 0.35 0.35 1"/></material>
+  <link name="base_link">
+    <visual><origin xyz="0 0 0.015"/><geometry><cylinder radius="0.06" length="0.03"/></geometry><material name="alu"/></visual>
+    <collision><origin xyz="0 0 0.015"/><geometry><cylinder radius="0.06" length="0.03"/></geometry></collision>
+    <visual><origin xyz="0 0 0.04"/><geometry><cylinder radius="0.03" length="0.02"/></geometry><material name="alu"/></visual>
+    <collision><origin xyz="0 0 0.04"/><geometry><cylinder radius="0.03" length="0.02"/></geometry></collision>
+  </link>
+  <link name="shoulder_link">
+    <visual><origin xyz="0 0 0.0075"/><geometry><cylinder radius="0.03" length="0.015"/></geometry><material name="alu"/></visual>
+    <collision><origin xyz="0 0 0.0075"/><geometry><cylinder radius="0.03" length="0.015"/></geometry></collision>
+    <visual><origin xyz="0 0 0.045"/><geometry><box size="0.04 0.015 0.06"/></geometry><material name="alu"/></visual>
+    <collision><origin xyz="0 0 0.045"/><geometry><box size="0.04 0.015 0.06"/></geometry></collision>
+  </link>
+  <link name="upper_arm_link">
+    <visual><origin xyz="0.075 0.005 0"/><geometry><box size="0.18 0.01 0.03"/></geometry><material name="alu"/></visual>
+    <collision><origin xyz="0.075 0.005 0"/><geometry><box size="0.18 0.01 0.03"/></geometry></collision>
+  </link>
+  <link name="forearm_link">
+    <visual><origin xyz="0.06 0.005 0"/><geometry><box size="0.15 0.01 0.025"/></geometry><material name="alu"/></visual>
+    <collision><origin xyz="0.06 0.005 0"/><geometry><box size="0.15 0.01 0.025"/></geometry></collision>
+  </link>
+  <link name="jaw_left">
+    <visual><origin xyz="0.022 0.002 0.002"/><geometry><box size="0.056 0.004 0.007"/></geometry><material name="steel"/></visual>
+    <collision><origin xyz="0.022 0.002 0.002"/><geometry><box size="0.056 0.004 0.007"/></geometry></collision>
+  </link>
+  <link name="jaw_right">
+    <visual><origin xyz="0.022 -0.002 -0.002"/><geometry><box size="0.056 0.004 0.007"/></geometry><material name="steel"/></visual>
+    <collision><origin xyz="0.022 -0.002 -0.002"/><geometry><box size="0.056 0.004 0.007"/></geometry></collision>
+  </link>
+  <joint name="base_rotate" type="revolute">
+    <parent link="base_link"/><child link="shoulder_link"/>
+    <origin xyz="0 0 0.05"/><axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="5" velocity="1"/>
+  </joint>
+  <joint name="shoulder_lift" type="revolute">
+    <parent link="shoulder_link"/><child link="upper_arm_link"/>
+    <origin xyz="0 0.0075 0.06"/><axis xyz="0 -1 0"/>
+    <limit lower="-0.2" upper="1.8" effort="5" velocity="1"/>
+  </joint>
+  <joint name="elbow" type="revolute">
+    <parent link="upper_arm_link"/><child link="forearm_link"/>
+    <origin xyz="0.15 0.01 0"/><axis xyz="0 -1 0"/>
+    <limit lower="-2.0" upper="2.0" effort="5" velocity="1"/>
+  </joint>
+  <joint name="jaw_left_joint" type="revolute">
+    <parent link="forearm_link"/><child link="jaw_left"/>
+    <origin xyz="0.12 0.01 0"/><axis xyz="0 -1 0"/>
+    <limit lower="0" upper="0.5" effort="5" velocity="1"/>
+  </joint>
+  <joint name="jaw_right_joint" type="revolute">
+    <parent link="forearm_link"/><child link="jaw_right"/>
+    <origin xyz="0.12 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="0" upper="0.5" effort="5" velocity="1"/>
+  </joint>
+</robot>

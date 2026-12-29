@@ -1,6 +1,6 @@
 # Tremor filtering on a surgical-inspired robot arm (simulation)
 
-A small software-only study: a robot arm with a two-jaw gripper, and filters that remove simulated hand tremor from its joint commands.
+A small software-only study: a robot arm with a two-jaw gripper, and filters that reduce hand tremor, tested on simulated signals and real essential tremor recordings.
 
 ## What is here
 | File | Purpose |
@@ -37,6 +37,11 @@ The adaptive notch won on the clean simulated sweep but did not beat a well-plac
 
 These are patients with essential tremor, not surgeons, and the recordings are acceleration only, so effects on intended motion are not measured here.
 
+## Demo
+Unfiltered (red trail) and notch filtered (green trail):
+
+![demo](demo.gif)
+
 ## Run
 ROS 2 Jazzy on Ubuntu 24.04:
 
@@ -47,6 +52,7 @@ ROS 2 Jazzy on Ubuntu 24.04:
 Experiment (Python with numpy and matplotlib):
 
     python compare_adaptive.py
+    python real_tremor.py    # also needs scipy and the .mat file
 
 ## Limitations
 - The RViz demo and frequency sweep use simulated tremor (sine wave, sweep with small noise). No surgeon data.

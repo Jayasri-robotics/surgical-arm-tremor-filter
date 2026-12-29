@@ -6,7 +6,6 @@ A small software-only study: a robot arm with a two-jaw gripper, and filters tha
 | File | Purpose |
 |---|---|
 | `surgical_arm.urdf` | ROS 2 robot description (simplified shapes, written from the SolidWorks dimensions) |
-| `show.sh` | Shows the arm moving in RViz |
 | `filter.sh` | Two arms side by side: unfiltered (red trail) and notch filtered (green trail) |
 | `real_tremor.py` | Filters on real tremor recordings (download `acc_signal_database.mat` from Zenodo into the same folder) |
 | `compare_adaptive.py` | Fixed notch vs frequency-tracking notch when tremor frequency changes |
@@ -43,7 +42,6 @@ ROS 2 Jazzy on Ubuntu 24.04:
 
     sudo apt install ros-jazzy-urdf-tutorial
     cp surgical_arm.urdf ~/
-    bash show.sh
     bash filter.sh
 
 Experiment (Python with numpy and matplotlib):

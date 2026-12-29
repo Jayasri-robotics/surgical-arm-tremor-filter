@@ -62,3 +62,9 @@ Experiment (Python with numpy and matplotlib):
 
 ## Tools
 SolidWorks 2025 (part and assembly design, VBA macros), ROS 2 Jazzy, Python. Code was written with AI assistance.
+
+## Author
+
+**Jayasri**  
+B.E. Robotics and Automation  
+GitHub: [Jayasri-robotics](https://github.com/Jayasri-robotics)
